@@ -22,7 +22,7 @@ Meluruskan dan membersihkan foto struk, lalu membaca teks dan mengambil isian pe
 - Jumlah citra: 200
 - Foto sendiri: Alex: 29, Rhainy, Steven, Tania : 15
 - Sumber data tambahan dan lisensinya: Receipt Computer Vision Model by savan, via Roboflow : https://universe.roboflow.com/savan-x6w9q/receipt-rlnml/browse?queryText=&pageSize=100&startingIndex=200&browseQuery=true , license CC BY 4.0 
-- Langkah preprocessing: [isi, ringkas dan berurutan]
+- Langkah preprocessing: (1) baca citra dan koreksi rotasi EXIF, (2) deteksi tepi Canny dan kontur untuk mencari dokumen, lalu koreksi perspektif bila dokumen ditemukan, (3) deskew dengan Hough Line Transform (median sudut, maksimal 12°), (4) ubah ke grayscale, (5) Gaussian blur 3×3, (6) binarisasi adaptif Gaussian (blok 41, C = 15) 
 
 Rincian dataset, format anotasi, dan tautan Drive: [data/README.md](data/README.md). Contoh sebelum–sesudah ada di [outputs/figures/](outputs/figures/).
 
